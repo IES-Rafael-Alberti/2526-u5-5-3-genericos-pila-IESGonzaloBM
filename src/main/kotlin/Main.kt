@@ -24,16 +24,13 @@ class Pila<T> : Iterable<T> {
     }
     
 
-    fun push(elemento: T)
-    {
-        elementos.add(elemento)
-    }
+    fun push(elemento: T) = elementos.add(elemento)
     
     override fun iterator(): Iterator<T> = iterator {
         for (i in elementos.size - 1 downTo 0) {
             /*
             * La unica forma que he encontrado de implementar la devolucion de un
-            * objeto iterator usando for es con la funcion `yiled()` que automatiza la logica
+            * objeto iterator usando for es con la funcion `yiled()` que automatiza la logica (a lo mejor no he ententido el ejercicio correctamente)
             * */
             yield(elementos[i])
         }
@@ -42,14 +39,10 @@ class Pila<T> : Iterable<T> {
 
 fun <T> reverse(lista: List<T>): List<T> {
     val pila = Pila<T>()
-    for (elemento in lista) {
-        pila.push(elemento)
-    }
-
     val listaInvertida = mutableListOf<T>()
-    for (elemento in pila) {
-        listaInvertida.add(elemento)
-    }
+    
+    for (elemento in lista) { pila.push(elemento) }
+    for (elemento in pila) { listaInvertida.add(elemento) }
 
     return listaInvertida
 }
